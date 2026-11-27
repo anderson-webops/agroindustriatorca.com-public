@@ -121,6 +121,7 @@ jobs:
   linux-arm64:
     name: Linux ARM64 direct runtime build
     runs-on: ubuntu-24.04-arm
+    environment: retained-runtime-trial
     timeout-minutes: 50
     env:
       TORCA_FIXTURE_CONTAINER: torca-artifact-fixture-${{ github.run_id }}-${{ github.run_attempt }}
@@ -181,7 +182,7 @@ jobs:
 
       - name: Accept retained Node 24 payload on Node 26
         env:
-          GH_TOKEN: ${{ github.token }}
+          RETAINED_ASSET_URL: ${{ secrets.TORCA_V140_ASSET_URL }}
           TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_retained_ci?authSource=admin&replicaSet=fixture&directConnection=true
         run: |
           mkdir -p .ai-work/runs/ci-retained-node24

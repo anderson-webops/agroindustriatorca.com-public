@@ -1,0 +1,187 @@
+# Example Nginx edge config for Agroindustria Torca.
+#
+# Preferred production model:
+# - Node listens on 127.0.0.1:3005 and serves /api plus front-end/dist
+#   with SERVE_FRONTEND=true.
+# - Nginx terminates TLS and proxies to Node.
+#
+# Static-edge model:
+# - If Nginx serves front-end/dist directly, deploy the complete dist
+#   directory from the current commit and keep the nested route fallback below.
+# - Do not replace this fallback with a flat-only try_files rule.
+
+upstream torca_node {
+	server 127.0.0.1:3005;
+	keepalive 32;
+}
+
+server {
+	listen 80;
+	listen [::]:80;
+	server_name agroindustriatorca.com www.agroindustriatorca.com;
+
+	return 301 https://agroindustriatorca.com$request_uri;
+}
+
+server {
+	listen 443 ssl http2;
+	listen [::]:443 ssl http2;
+	server_name agroindustriatorca.com;
+
+	# TLS certificate directives are environment-specific.
+	# ssl_certificate /etc/letsencrypt/live/agroindustriatorca.com/fullchain.pem;
+	# ssl_certificate_key /etc/letsencrypt/live/agroindustriatorca.com/privkey.pem;
+
+	root /srv/agroindustriatorca.com/current/front-end/dist;
+	index index.html;
+	client_max_body_size 1m;
+
+	add_header X-Content-Type-Options nosniff always;
+	add_header X-Frame-Options DENY always;
+	add_header Referrer-Policy strict-origin-when-cross-origin always;
+	add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+	add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+	add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+
+	location /api/ {
+		proxy_http_version 1.1;
+		proxy_connect_timeout 5s;
+		proxy_read_timeout 30s;
+		proxy_send_timeout 30s;
+		proxy_set_header Connection "";
+		proxy_set_header Host $host;
+		proxy_set_header X-Real-IP $remote_addr;
+		proxy_set_header X-Forwarded-For $remote_addr;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_hide_header X-Powered-By;
+		proxy_pass http://torca_node;
+	}
+
+	location = /_dbinfo {
+		return 404;
+	}
+
+	location = /accounts/me {
+		return 404;
+	}
+
+	# Optional root health mirrors. Only keep these if public monitors use them.
+	location = /healthz {
+		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_pass http://torca_node/healthz;
+	}
+
+	location = /readyz {
+		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-Proto $scheme;
+		proxy_pass http://torca_node/readyz;
+	}
+
+	location /assets/ {
+		try_files $uri =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=31536000, immutable" always;
+	}
+
+	location = /deployment.json {
+		try_files /deployment.json =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "no-store" always;
+	}
+
+	location = /release.json {
+		return 307 /deployment.json;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "no-store" always;
+	}
+
+	location = /robots.txt {
+		try_files /robots.txt =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=3600" always;
+	}
+
+	location = /.well-known/security.txt {
+		try_files /.well-known/security.txt =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=3600" always;
+	}
+
+	location = /security.txt {
+		try_files /security.txt =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=3600" always;
+	}
+
+	location = /sitemap.xml {
+		try_files /sitemap.xml =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=3600" always;
+	}
+
+	location = /ads.txt {
+		try_files /ads.txt =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "public, max-age=3600" always;
+	}
+
+	location / {
+		# Supports nested SSG output such as:
+		# /products/ -> /products/index.html
+		# /account/login -> /account/login/index.html
+		# /cart -> /cart/index.html
+		# /admin -> /admin/index.html
+		# Unknown clean URLs are internally rendered by the app shell but keep
+		# the original 404 status for crawlers, monitors, and search engines.
+		error_page 404 /404/index.html;
+		try_files $uri $uri/index.html $uri.html =404;
+		add_header X-Content-Type-Options nosniff always;
+		add_header X-Frame-Options DENY always;
+		add_header Referrer-Policy strict-origin-when-cross-origin always;
+		add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+		add_header Permissions-Policy "camera=(), geolocation=(), microphone=(), payment=()" always;
+		add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; connect-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net https://challenges.cloudflare.com; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob: https://agroindustriatorca.s3.amazonaws.com https://agroindustriatorca.s3.us-east-1.amazonaws.com; manifest-src 'self'; object-src 'none'; script-src 'self' https://analytics.agroindustriatorca.com https://analytics.jacobdanderson.net https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; upgrade-insecure-requests" always;
+		add_header Cache-Control "no-store" always;
+	}
+}

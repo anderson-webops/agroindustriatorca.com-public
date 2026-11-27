@@ -1,0 +1,584 @@
+# EN (updated)
+pages:
+    home: "Home"
+    products: "Collection"
+    visitList: "Visit list"
+    about: "Our Story"
+    contact: "Contact"
+    cart: "Cart"
+    account: "Account"
+    privacy: "Privacy"
+    shippingReturns: "In-store purchases"
+    terms: "Site terms"
+
+seo:
+    site:
+        description: "A catalog of Ecuadorian chocolate and cacao products from Agroindustria Torca, available at its Quevedo store."
+    home:
+        title: "Artisanal Ecuadorian Chocolate"
+        description: "Explore Torca dark chocolate bars, cacao goods, and gifts before visiting the store in Quevedo, Los Ríos."
+    products:
+        title: "Chocolate and cacao collection"
+        description: "Browse Torca chocolate bars, gift boxes, cacao nibs, drinking chocolate, and cacao powder."
+    product:
+        title: "Product detail"
+        description: "Review this Torca product and check availability at the Quevedo store."
+    about:
+        title: "Our Story"
+        description: "Learn how Torca grew from a family project into a chocolate workshop in Ciudadela Progreso, Quevedo."
+    contact:
+        title: "Contact"
+        description: "Find the Torca store in Quevedo or ask about products and availability before visiting."
+    privacy:
+        title: "Privacy Policy"
+        description: "Learn how Torca handles contact information, optional account features, and site analytics."
+    shippingReturns:
+        title: "In-store purchases"
+        description: "See where to buy Torca products, store hours, and support for purchases made at the Quevedo shop."
+    terms:
+        title: "Site terms"
+        description: "Review terms for Torca's informational catalog, product availability, and site use."
+    visitList:
+        title: "Torca store visit list"
+        description: "Organize products and check their availability before visiting Torca's Quevedo store."
+    cart:
+        title: "Buy at the Torca store"
+        description: "Purchases are not currently processed online. Browse the catalog and visit the Torca store in Quevedo."
+    account:
+        title: "Torca account"
+        description: "Torca account sign-in and profile."
+    admin:
+        title: "Torca administration"
+        description: "Private area for managing Torca products, orders, and messages."
+    checkout:
+        title: "Order status"
+        description: "Torca order references and payment status."
+    notFound:
+        title: "Page not found"
+        description: "This page does not exist or has moved. Return to the collection or Agroindustria Torca homepage."
+
+notFound:
+    title: "Page not found"
+    description: "The link may be old, or the page may have moved."
+    primaryCta: "View collection"
+    secondaryCta: "Go home"
+
+header:
+    tagline: "Dark chocolate from Ecuador"
+    languageLabel: "Language"
+    phone: "+593 99 556 4101"
+    emailUser: "agroindustria.torca.2018"
+    brandSubtitle: "Quevedo, Los Ríos"
+    catalogNotice: "Online catalog · Buy at our Quevedo store"
+    cart: "Cart"
+    account: "Account"
+    signIn: "Sign in"
+    visitList: "My visit"
+
+home:
+    hero:
+        badge: "Nacional fine-aroma cacao"
+        title: "Artisanal Ecuadorian chocolate"
+        primaryCta: "View collection"
+        secondaryCta: "Learn our story"
+    featured:
+        title: "Current favorites"
+        viewAll: "View all products"
+    story:
+        title: "How Torca grew"
+        description: "Torca started as a family workshop and grew through neighborhood sales, fairs, and repeat orders."
+        cta: "Read the story"
+        cards:
+            craft:
+                title: "Short production runs"
+                description: "Smaller batches help the team keep close control of flavor and finish."
+            family:
+                title: "Neighborhood roots"
+                description: "The workshop and sales point opened next to Colegio América."
+            origin:
+                title: "Cacao from across Ecuador"
+                description: "Chocolate is finished at the workshop using cacao and ingredients from several regions of the country."
+    cta:
+        title: "Visit the Torca store"
+        subtitle: "Ciudadela Progreso, next to Colegio América, Quevedo."
+        button: "View location and contact"
+
+products:
+    title: "Chocolate & cacao catalog"
+    priceLabel: "Reference price in store"
+    fallbackNotice: "The catalog could not be refreshed. Confirm availability in store."
+    resultsCountOne: "1 product"
+    resultsCountMany: "{count} products"
+    emptyFiltered: "No products match this collection yet."
+    filters:
+        all: "All"
+        bars: "Bars"
+        pantry: "Pantry"
+        gifts: "Gifts"
+    meta:
+        origin: "Cacao source"
+    grid:
+        cta: "Add to cart"
+        addToVisitList: "Add to my visit"
+        details: "View details"
+        outOfStock: "Sold out"
+        visitStore: "Visit the store"
+    catalogNotice:
+        title: "Buy at our Quevedo store"
+        description: "Ciudadela Progreso, next to Colegio América. Check availability before visiting."
+        cta: "Plan my visit"
+    addedNotification: "Added to your cart"
+    addedToVisitList: "Added to your store visit list"
+    detail:
+        title: "Collection item"
+        back: "Back to collection"
+        loading: "Loading product..."
+        noProductTitle: "Product not found"
+        noProduct: "We couldn't find this product."
+        backToProducts: "Return to catalog"
+        addToCart: "Add to cart"
+        addToVisitList: "Add to my visit"
+        goToCart: "Go to cart"
+        productInfo: "Product information"
+        sku: "SKU"
+        availability: "Availability"
+        inStock: "In stock"
+        soldOut: "Sold out"
+        inventory: "Units available"
+        checkInStore: "Check in store"
+        visitTitle: "Available at our store"
+        visitCta: "View location"
+        callCta: "Call"
+        whatsappCta: "Ask on WhatsApp"
+        purchaseLocationTitle: "Where to buy"
+        purchaseLocationDescription: "Ciudadela Progreso, next to Colegio América, Quevedo. Availability may vary."
+        contactCta: "Contact Torca"
+        tastingNotes: "Tasting notes"
+
+visitList:
+    title: "Torca store visit list"
+    back: "Back to the collection"
+    clear: "Clear list"
+    emptyTitle: "Your list is empty"
+    browse: "Browse products"
+    referencePrice: "Reference price"
+    referenceSubtotal: "Reference subtotal"
+    priceDisclaimer: "Prices and availability may change. The final total is confirmed at the store."
+    quantity: "Quantity of {product}"
+    decrease: "Decrease quantity of {product}"
+    increase: "Increase quantity of {product}"
+    remove: "Remove {product} from the list"
+    removeLabel: "Remove"
+    nextTitle: "Check before you go"
+    whatsapp: "Check availability"
+    location: "View store location"
+    notOrder: "This list does not reserve products, place orders, or take payments."
+
+about:
+    title: "From family project to chocolate workshop"
+    description: "Torca began as a family venture built around small production runs and local sales in Ciudadela Progreso. Over time, the workshop expanded its catalog, joined regional fairs, and secured sanitary registration for its chocolate line."
+    mission:
+        title: "How it started"
+        description: "The first step was a small workshop and sales point next to Colegio América, serving neighbors, gifts, and local orders."
+    vision:
+        title: "What it looks like today"
+        description: "Today Torca offers bars, gift boxes, cacao nibs, drinking chocolate, and cacao powder at its Quevedo sales point."
+    pillars:
+        craft:
+            title: "Close process control"
+            description: "Roasting, refining, molding, and packing stay in short runs so the team can watch flavor and finish closely."
+        origin:
+            title: "Cacao sourcing"
+            description: "Torca finishes its chocolate at the workshop and works with cacao and ingredients from several Ecuadorian regions."
+        community:
+            title: "Close customer contact"
+            description: "Customer relationships grew through local sales, fairs, gifts, and frequent visits to the workshop."
+    milestones:
+        title: "Milestones"
+        workshopLabel: "Workshop"
+        fairsLabel: "Fairs"
+        registrationLabel: "Registration"
+        early: "Torca opens its workshop and sales point in Ciudadela Progreso, next to Colegio América."
+        expansion: "The brand begins appearing at local and regional fairs, including Agroexpo Ecuador 2019."
+        awards: "The chocolate line secures sanitary registration for sale."
+
+contact:
+    title: "Contact us"
+    description: "This form does not place orders."
+    name: "Name"
+    email: "Email"
+    subject: "Subject"
+    message: "Message"
+    send: "Send"
+    sending: "Sending..."
+    success: "Message sent."
+    error: "We couldn't send your message. Please try again."
+    verificationRequired: "Complete verification before sending."
+    verificationUnavailable: "Verification is unavailable. Please try again."
+    reference: "Reference"
+    details:
+        title: "Torca store"
+        phone: "Phone"
+        email: "Email"
+        hours: "Hours"
+        hoursValue: "Monday to Saturday · 9am to 6pm"
+        visitUs: "Location"
+        whatsapp: "Ask on WhatsApp"
+
+policies:
+    lastUpdatedLabel: "Last updated"
+    lastUpdatedValue: "October 20, 2026"
+
+privacy:
+    title: "Privacy policy"
+    sections:
+        information:
+            title: "Information we collect"
+            body: "Torca collects information you submit through contact, account, or ordering features, such as your name, email, message, delivery details, and invoice-identification information."
+        use:
+            title: "How we use it"
+            body: "We use this information to answer questions, prevent abuse, maintain site security, and keep records needed for customer support."
+        abuseProtection:
+            title: "Abuse protection"
+            body: "Torca may enable Cloudflare Turnstile on public forms to distinguish legitimate interactions from automated submissions. When active, Cloudflare will process the technical data needed to complete that verification, and Torca will validate the result on its server."
+        analytics:
+            title: "Analytics"
+            body: "The site may use privacy-focused analytics to understand page usage and improve the catalog. These tools are configured to support operations, not to sell customer information."
+        rights:
+            title: "Your choices"
+            body: "Contact Torca to correct or request deletion of personal information when it is no longer needed, except for records that must be retained."
+
+shippingReturns:
+    title: "In-store purchases and support"
+    sections:
+        coverage:
+            title: "Where to buy"
+            body: "Visit Torca in Ciudadela Progreso, next to Colegio América, Quevedo, Los Ríos. The site does not currently process online purchases or payments."
+        delivery:
+            title: "Special inquiries"
+            body: "Delivery and online ordering are not enabled. You may contact Torca about wholesale or other needs; an inquiry is not a confirmed order."
+        timing:
+            title: "Timing"
+            body: "The store is open Monday through Saturday, 9am to 6pm. Holiday hours may vary; confirm before a special trip."
+        returns:
+            title: "Returns"
+            body: "Because chocolate and cacao products are food items, opened products generally cannot be returned. If an in-store purchase is damaged or incorrect, contact Torca promptly and keep the receipt."
+        issues:
+            title: "Purchase issues"
+            body: "Torca will review each case and may offer a correction, replacement, or another reasonable resolution depending on the product and situation."
+
+terms:
+    title: "Site terms"
+    sections:
+        orders:
+            title: "Catalog without online sales"
+            body: "The site does not currently accept online orders or payments. Viewing a product, using the contact form, or selecting a link does not create a purchase or reserve stock."
+        productInfo:
+            title: "Product information"
+            body: "Torca works to keep reference prices, descriptions, and images current. Final price and availability are confirmed in store and may change between batches."
+        content:
+            title: "Site content"
+            body: "Website text, images, product names, and brand materials are provided for learning about the Torca collection. Do not copy or reuse them in a misleading way."
+        contact:
+            title: "Questions"
+            body: "If you have questions about a product, availability, an in-store purchase, or these terms, contact Torca."
+
+cart:
+    catalog:
+        title: "Buy at the Torca store"
+        description: "Online checkout is unavailable. Visit us in Quevedo to buy."
+        locationTitle: "Torca store"
+        browseCta: "Explore products"
+        contactCta: "Location and contact"
+    title: "Your Torca cart"
+    empty: "Your cart is empty for now."
+    continue: "Continue shopping"
+    remove: "Remove"
+    clear: "Clear cart"
+    stock: "Stock"
+    summary: "Order summary"
+    subtotal: "Subtotal"
+    addNote: "Add a note to your order"
+    checkout: "Pay online"
+    manualRequest: "Send order"
+    refreshQuote: "Update estimate"
+    calculating: "Calculating..."
+    saving: "Saving..."
+    redirecting: "Redirecting..."
+    saved: "Order sent successfully!"
+    error: "We couldn't save the cart. Please try again."
+    lastSaved: "Last saved"
+    reference: "Reference"
+    total: "Estimated total"
+    checkoutUnavailable: "Online payment isn't available right now. You can still send your order below."
+    account:
+        title: "Saved details"
+        cta: "Manage account"
+    details:
+        title: "Customer details"
+        name: "Full name"
+        billingTitle: "Invoice details"
+        billingName: "Name or legal name"
+        billingDocumentType: "Identification type"
+        billingDocumentNumber: "Identification number"
+        cedula: "National ID"
+        ruc: "RUC"
+        passport: "Passport"
+        email: "Email"
+        phone: "Phone / WhatsApp"
+        city: "City"
+        country: "Country"
+        province: "Province / State"
+        postalCode: "Postal code"
+        deliveryMethod: "Fulfillment"
+        delivery: "Delivery"
+        pickup: "Pickup"
+        address: "Delivery address"
+    table:
+        quantity: "Quantity"
+
+account:
+    title: "Your Torca account"
+    loading: "Loading your account..."
+    status:
+        signupVerificationSent: "Your account is ready. We sent a verification link to your email."
+        signupVerificationUnavailable: "Your account is ready, but email verification isn't available right now."
+        signupVerificationPending: "Your account is ready. If no email arrives, you can resend the verification link below."
+    empty:
+        loginTitle: "Already have an account?"
+        loginCta: "Sign in"
+        signupTitle: "New to Torca?"
+        signupCta: "Create account"
+    profile:
+        summary: "At a glance"
+        noCity: "Location not set yet"
+        verified: "Verified email"
+        unverified: "Unverified email"
+        title: "Profile details"
+        emailLocked: "Login email"
+    verification:
+        title: "Verify your email"
+        cta: "Send verification link"
+        sending: "Sending..."
+        sent: "Verification link sent."
+        alreadyVerified: "Your email is already verified."
+        deliveryUnavailable: "Email verification isn't available right now."
+        error: "We couldn't send a verification email."
+    providers:
+        title: "Linked accounts"
+        none: "No social providers are linked yet."
+        connectTitle: "Connect a provider"
+    fields:
+        name: "Full name"
+        phone: "Phone / WhatsApp"
+        city: "City"
+        country: "Country"
+        province: "Province / State"
+        postalCode: "Postal code"
+        address: "Delivery address"
+        language: "Preferred language"
+    logout: "Log out"
+    save: "Save profile"
+    saving: "Saving..."
+    saved: "Profile updated"
+    saveError: "We couldn't save your profile."
+    orders:
+        title: "Recent orders"
+        shopCta: "Shop collection"
+        loading: "Loading your orders..."
+        empty: "You don't have any orders yet."
+        reference: "Reference"
+        status: "Order"
+        paymentStatus: "Payment"
+        fulfillmentStatus: "Fulfillment"
+
+auth:
+    loginTitle: "Sign in to Torca"
+    loginCta: "Sign in"
+    loggingIn: "Signing in..."
+    loginError: "We couldn't sign you in."
+    signupTitle: "Create a Torca account"
+    signupCta: "Create account"
+    creating: "Creating account..."
+    signupError: "We couldn't create your account."
+    goToSignup: "Create account"
+    goToLogin: "Back to sign in"
+    forgotPassword: "Forgot password?"
+    continueWith:
+        google: "Continue with Google"
+        facebook: "Continue with Facebook"
+    providers:
+        google: "Google"
+        facebook: "Facebook"
+    status:
+        oauthSuccess: "Sign-in completed successfully."
+        oauthError: "We couldn't complete social sign-in."
+        resetSuccess: "Password updated. You're signed in now."
+    unverified:
+        title: "Email verification required"
+        loginError: "Please verify your email before signing in."
+        resendCta: "Resend link"
+        resending: "Resending..."
+        resendSent: "If this email needs verification, we sent a new link."
+        resendUnavailable: "Email verification is not configured right now."
+        resendError: "We couldn't request another verification link."
+        alreadyVerified: "This email is already verified. Try signing in again."
+        emailRequired: "Enter your email to resend verification."
+        contactCta: "Contact Torca"
+    fields:
+        name: "Full name"
+        email: "Email"
+        password: "Password"
+        confirmPassword: "Confirm password"
+        phone: "Phone / WhatsApp"
+        city: "City"
+        country: "Country"
+    passwordMismatch: "Passwords must match."
+
+forgot:
+    title: "Reset your password"
+    email: "Account email"
+    cta: "Send reset link"
+    sending: "Sending..."
+    success: "If an account matches this email, we've sent a reset link."
+    deliveryUnavailable: "Password reset by email isn't available right now."
+    error: "We couldn't start password reset."
+    backToLogin: "Back to sign in"
+
+reset:
+    title: "Create a new password"
+    password: "New password"
+    confirmPassword: "Confirm password"
+    cta: "Save new password"
+    saving: "Saving..."
+    error: "We couldn't reset your password."
+    missingToken: "This password reset link is incomplete or invalid."
+    nextStepTitle: "Need a fresh link?"
+    nextStepDescription: "Request a new password reset email and open the most recent link."
+    requestNewLink: "Request new link"
+
+verify:
+    title: "Verify your account email"
+    loading: "Checking your verification link..."
+    success: "Your email has been verified."
+    error: "We couldn't verify this email link."
+    missingToken: "This verification link is incomplete or invalid."
+    nextStepDescription: "Open your account and request a new verification link if this device still has access."
+    accountCta: "Open account"
+    loginCta: "Go to sign in"
+
+admin:
+    title: "Store operations"
+    loading: "Loading..."
+    loadingData: "Loading data..."
+    login:
+        email: "Admin email"
+        password: "Password"
+        submit: "Sign in"
+    session:
+        signedIn: "Signed in"
+        refresh: "Refresh"
+        logout: "Log out"
+    dashboard:
+        products: "Products"
+        active: "Active"
+        orders: "Orders"
+        paid: "Paid"
+        messages: "Messages"
+    products:
+        editorTitle: "Product editor"
+        newProduct: "New product"
+        create: "Create product"
+        update: "Update product"
+        saving: "Saving..."
+        reset: "Reset"
+        listTitle: "Products"
+        empty: "There are no products to show yet."
+        edit: "Edit"
+        archive: "Archive"
+    orders:
+        title: "Orders"
+        empty: "There are no orders to show yet."
+        markPaid: "Confirm payment"
+        fulfill: "Fulfill"
+        cancel: "Cancel"
+        invoice: "SRI invoice"
+        invoiceNumber: "Invoice number"
+        invoiceAuthorization: "Authorization / access key"
+        recordInvoice: "Record invoice"
+        recordingInvoice: "Recording..."
+    messages:
+        title: "Messages"
+        empty: "There are no messages to show yet."
+    fields:
+        sku: "SKU"
+        slug: "Slug"
+        nameEs: "Name (ES)"
+        nameEn: "Name (EN)"
+        shortDescriptionEs: "Short description (ES)"
+        shortDescriptionEn: "Short description (EN)"
+        descriptionEs: "Description (ES)"
+        descriptionEn: "Description (EN)"
+        price: "Price"
+        weight: "Weight"
+        imageUrl: "Image URL"
+        collection: "Collection"
+        origin: "Origin"
+        status: "Status"
+        tastingNotes: "Tasting notes (comma separated)"
+        badges: "Badges (comma separated)"
+        inventory: "Inventory"
+        lowStockThreshold: "Low stock threshold"
+        sortOrder: "Sort order"
+        featured: "Featured"
+        trackInventory: "Track inventory"
+        allowBackorder: "Allow backorder"
+    status:
+        draft: "Draft"
+        active: "Active"
+        archived: "Archived"
+        confirmed: "Confirmed"
+        fulfilled: "Fulfilled"
+        cancelled: "Cancelled"
+        pending: "Pending"
+        paid: "Paid"
+        failed: "Failed"
+        issued: "Issued"
+        not_required: "Not required yet"
+    errors:
+        loadData: "We couldn't load admin data."
+        login: "We couldn't sign you in."
+        saveProduct: "We couldn't save the product."
+        archiveProduct: "We couldn't archive the product."
+        updateOrder: "We couldn't update the order."
+        invoiceRequired: "Enter the invoice number and authorization."
+        recordInvoice: "We couldn't record the invoice."
+
+footer:
+    navigationTitle: "Browse"
+    policyTitle: "Policies"
+    contactTitle: "Contact"
+    followUs: "Follow us"
+    address: "Ciudadela Progreso, next to Colegio América, Quevedo, Los Ríos, Ecuador"
+    phoneLabel: "Phone"
+    emailLabel: "Email"
+    instagram: "https://www.instagram.com/torca.chocolates/?hl=en"
+    facebook: "https://www.facebook.com/chocolatetorca/?hl=en"
+    youtube: "https://www.youtube.com/%40agroindustriatorca351/featured"
+    copyright: "© {year} Agroindustria Torca. All rights reserved."
+
+checkout:
+    loadingTitle: "Checking your order"
+    successTitle: "Order details"
+    errorTitle: "We couldn't confirm this order."
+    successLoading: "Checking your payment status..."
+    missingSession: "We couldn't find this order confirmation."
+    verifyError: "We couldn't confirm the payment yet."
+    paymentStatus: "Payment"
+    reference: "Reference"
+    continueShopping: "Continue shopping"
+    contact: "Contact us"
+    cancelTitle: "Payment cancelled"
+    returnToCart: "Purchase information"
+    browseProducts: "Browse products"
+    

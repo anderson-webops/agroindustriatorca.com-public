@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "site": "agroindustriatorca.com",
+  "repository": "anderson-webops/agroindustriatorca.com",
+  "builder_id": "jacob-m3",
+  "runtime": {
+    "os": "linux",
+    "architecture": "arm64",
+    "libc": "glibc",
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "package_manager": "npm@12.2.3"
+  },
+  "environment": {}
+}

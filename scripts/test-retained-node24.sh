@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+cd -- "$root"
+test "$(uname -s)" = Linux
+test "$(uname -m)" = aarch64
+test "$(node --version)" = v26.13.1
+output=$(realpath "${1:?Pass an empty repository-owned output directory}")
+case "$output/" in
+  "$root/.ai-work/runs/"*) ;;
+  *) echo "Retained acceptance output must be repository-owned scratch." >&2; exit 1 ;;
+esac
+test -z "$(find "$output" -mindepth 1 -maxdepth 1 -print -quit)"
+name=agroindustriatorca.com-v1.4.0-linux-arm64-runtime.tar.gz
+gh release download v1.4.0 -R anderson-webops/agroindustriatorca.com --dir "$output" --pattern "$name"
+mkdir "$output/payload"
+python3 -B scripts/extract-retained-node24.py "$output/$name" "$output/payload"
+TORCA_RETAINED_NODE24_ARCHIVE="$output/$name" \
+  bash scripts/test-unpacked-artifact.sh "$output/payload" retained-node24

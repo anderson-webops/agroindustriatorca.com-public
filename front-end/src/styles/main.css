@@ -1,0 +1,178 @@
+@import "./defaultStyles.css";
+@import "./markdown.css";
+
+@font-face {
+	font-family: "DM Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/assets/fonts/dmsans-56778fc7.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "DM Sans";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("/assets/fonts/dmsans-7c37c8a6.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "DM Serif Display";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/assets/fonts/dmserifdisplay-b6206db2.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "DM Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/assets/fonts/dmmono-53a90e28.woff2") format("woff2");
+}
+
+html,
+body,
+#app {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+:root {
+	--torca-bg-top: #fff7ed;
+	--torca-bg-mid: #f5ebdc;
+	--torca-bg-bottom: #eadcc8;
+	--torca-cocoa: #201712;
+	--torca-cocoa-soft: #3d2a21;
+	--torca-amber: #d6a244;
+	--torca-amber-soft: rgba(214, 162, 68, 0.16);
+	--torca-paper: rgba(255, 251, 245, 0.82);
+	--torca-border: rgba(73, 46, 28, 0.14);
+}
+
+body {
+	font-family: "DM Sans", sans-serif;
+	margin: 0;
+	background:
+		radial-gradient(circle at top left, rgba(214, 162, 68, 0.24), transparent 28%),
+		radial-gradient(circle at 85% 12%, rgba(112, 60, 24, 0.12), transparent 26%),
+		radial-gradient(circle at 50% 100%, rgba(163, 110, 61, 0.1), transparent 30%),
+		linear-gradient(
+			180deg,
+			var(--torca-bg-top) 0%,
+			var(--torca-bg-mid) 48%,
+			var(--torca-bg-bottom) 100%
+		);
+	color: var(--torca-cocoa);
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+#app {
+	isolation: isolate;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+button {
+	cursor: pointer;
+}
+
+:where(
+		span,
+		small,
+		strong,
+		em,
+		b,
+		i,
+		p,
+		li,
+		dt,
+		dd,
+		label,
+		legend,
+		th,
+		td
+	) {
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+	box-shadow:
+		0 0 0 3px rgba(214, 162, 68, 0.9),
+		0 0 0 6px rgba(255, 251, 245, 0.96);
+}
+
+:where(input, textarea, select) {
+	accent-color: var(--torca-amber);
+}
+
+::selection {
+	background: rgba(214, 162, 68, 0.9);
+	color: #1f140d;
+}
+
+/*
+html.dark {
+	background: #121212;
+	color-scheme: dark;
+}*/
+
+#nprogress {
+	pointer-events: none;
+}
+
+#nprogress .bar {
+	background: rgb(13, 148, 136);
+	opacity: 0.75;
+	position: fixed;
+	z-index: 1031;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 2px;
+}
+
+/******************
+*   Router View   *
+******************/
+
+h1,
+h2 {
+	font-family: "DM Serif Display", serif;
+	font-weight: 700;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+h3,
+h4 {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+@media (max-width: 768px) {
+	h1,
+	h2 {
+		line-height: 1.08;
+	}
+}

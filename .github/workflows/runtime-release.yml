@@ -1,0 +1,123 @@
+name: Linux ARM64 runtime release
+
+on:
+  push:
+    tags:
+      - 'v1.*.*'
+
+concurrency:
+  group: runtime-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    if: github.repository == 'anderson-webops/agroindustriatorca.com'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    env:
+      TORCA_FIXTURE_CONTAINER: torca-artifact-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Check out exact tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - name: Pin npm
+        run: npm install --global --ignore-scripts --no-fund npm@12.2.3
+
+      - name: Verify immutable source identity
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          test "$(uname -m)" = aarch64
+          test "$(node --version)" = v26.13.1
+          test "$(npm --version)" = 12.2.3
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{}")" = "$(git rev-parse HEAD)"
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          test -z "$(git status --porcelain)"
+
+      - name: Build and accept the exact runtime
+        env:
+          TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_release?authSource=admin&replicaSet=fixture&directConnection=true
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bash scripts/prepare-ci-sandbox.sh
+          bash scripts/start-ci-mongodb.sh
+          mkdir -p .ai-work/runs/release-runtime
+          npm run package:runtime -- .ai-work/runs/release-runtime
+
+      - name: Accept retained Node 24 payload on Node 26
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_retained_release?authSource=admin&replicaSet=fixture&directConnection=true
+        run: |
+          mkdir -p .ai-work/runs/release-retained-node24
+          bash scripts/test-retained-node24.sh .ai-work/runs/release-retained-node24
+
+      - name: Attest accepted assets
+        id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: |
+            .ai-work/runs/release-runtime/torca-*-linux-arm64.tar.gz
+            .ai-work/runs/release-runtime/runtime-manifest.json
+            .ai-work/runs/release-runtime/acceptance.json
+
+      - name: Verify provenance and publish complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          BUNDLE_PATH: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          repository=anderson-webops/agroindustriatorca.com
+          output=.ai-work/runs/release-runtime
+          archive=$(find "$output" -maxdepth 1 -name 'torca-*-linux-arm64.tar.gz' -type f -print -quit)
+          test -n "$archive"
+          test "$(find "$output" -maxdepth 1 -name 'torca-*-linux-arm64.tar.gz' -type f | wc -l)" -eq 1
+          cp "$BUNDLE_PATH" "$output/runtime.sigstore.json"
+          for subject in "$archive" "$output/runtime-manifest.json" "$output/acceptance.json"; do
+            gh attestation verify "$subject" --hostname github.com \
+              --bundle "$output/runtime.sigstore.json" --repo "$repository" \
+              --signer-workflow "$repository/.github/workflows/runtime-release.yml" \
+              --source-digest "$GITHUB_SHA" --signer-digest "$GITHUB_SHA" \
+              --source-ref "refs/tags/$RELEASE_TAG" --deny-self-hosted-runners
+          done
+          (cd "$output" && sha256sum "$(basename "$archive")" runtime-manifest.json acceptance.json runtime.sigstore.json > SHA256SUMS)
+          if gh release view "$RELEASE_TAG" -R "$repository" >/dev/null 2>&1; then
+            echo 'A release already exists for this immutable tag; inspect it before retrying.' >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "$archive" \
+            "$output/runtime-manifest.json" "$output/acceptance.json" \
+            "$output/runtime.sigstore.json" "$output/SHA256SUMS" \
+            -R "$repository" --draft --verify-tag --notes-from-tag
+          mkdir "$output/downloaded"
+          gh release download "$RELEASE_TAG" -R "$repository" --dir "$output/downloaded"
+          (cd "$output/downloaded" && sha256sum --check SHA256SUMS)
+          for name in "$(basename "$archive")" runtime-manifest.json acceptance.json runtime.sigstore.json SHA256SUMS; do
+            cmp "$output/$name" "$output/downloaded/$name"
+          done
+          gh release edit "$RELEASE_TAG" -R "$repository" --draft=false
+
+      - name: Remove the synthetic database fixture
+        if: always()
+        run: |
+          if docker container inspect "$TORCA_FIXTURE_CONTAINER" >/dev/null 2>&1; then
+            docker container rm --force "$TORCA_FIXTURE_CONTAINER"
+          fi

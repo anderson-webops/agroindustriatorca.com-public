@@ -1,0 +1,63 @@
+[Unit]
+Description=Agroindustria Torca storefront and API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=torca
+Group=torca
+WorkingDirectory=/srv/agroindustriatorca.com/current
+EnvironmentFile=/etc/agroindustriatorca.com/backend.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=160
+Environment=UV_THREADPOOL_SIZE=2
+Environment=HOST=127.0.0.1
+Environment=PORT=3005
+Environment=TRUST_PROXY_HOPS=1
+Environment=SERVE_FRONTEND=true
+ExecStartPre=/usr/bin/test -f /srv/agroindustriatorca.com/current/back-end/dist/server.js
+ExecStartPre=/usr/bin/test -f /srv/agroindustriatorca.com/current/front-end/dist/deployment.json
+ExecStartPre=/usr/bin/test -f /srv/agroindustriatorca.com/current/runtime-manifest.json
+ExecStartPre=/usr/bin/test -f /srv/agroindustriatorca.com/current/.torca-release-prepared.json
+ExecStart=/usr/bin/node back-end/dist/server.js
+Restart=on-failure
+RestartSec=5s
+SyslogIdentifier=torca-app
+AmbientCapabilities=
+CapabilityBoundingSet=
+LockPersonality=true
+LimitNOFILE=1024
+MemoryHigh=320M
+MemoryMax=384M
+MemorySwapMax=0
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateMounts=true
+PrivateTmp=true
+ProcSubset=pid
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ReadWritePaths=/var/lib/torca /run/torca
+RemoveIPC=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RuntimeDirectory=torca
+StateDirectory=torca
+SystemCallArchitectures=native
+TasksMax=64
+TimeoutStartSec=30s
+TimeoutStopSec=30s
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

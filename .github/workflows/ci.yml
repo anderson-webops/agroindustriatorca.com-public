@@ -1,0 +1,195 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: 26.13.1
+  NPM_VERSION: 12.2.3
+
+jobs:
+  quality:
+    name: Root quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      mongo:
+        image: mongo:9.0.4@sha256:dc28ed5a9d0fc616903c3f463bb1e53b92b49f441721b91926e87d90bf957ce8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Pin npm
+        run: npm install --global --ignore-scripts --no-fund "npm@${NPM_VERSION}"
+
+      - name: Verify pinned toolchain
+        run: |
+          test "$(node --version)" = "v${NODE_VERSION}"
+          test "$(npm --version)" = "${NPM_VERSION}"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Runtime dependency smoke
+        run: npm run runtime:smoke
+
+      - name: Linux ARM64 lockfile coverage
+        run: npm run deps:native-check
+
+      - name: Dependency freshness
+        run: npm run deps:check
+
+      - name: Audit all dependencies
+        run: npm audit --audit-level=moderate
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Verify dependency registry signatures
+        run: npm audit signatures
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Runtime artifact security tests
+        run: npm run test:runtime-artifact
+
+      - name: Build
+        run: npm run build
+
+      - name: Backend security workflow smoke
+        env:
+          TORCA_SECURITY_SMOKE_MONGODB_URI: mongodb://127.0.0.1:27017
+        run: npm run smoke:security
+
+      - name: Verify production artifacts
+        run: npm run verify:artifacts
+
+      - name: Deploy preflight
+        run: npm run deploy:preflight -- --skip-live --nginx-config deploy/nginx-agroindustriatorca.conf.example
+
+      - name: Static edge drop-in preflight
+        run: npm run deploy:preflight -- --skip-live --nginx-config deploy/nginx-torca-static-edge.locations.conf
+
+      - name: Local production smoke
+        run: npm run smoke:local
+
+      - name: Create deploy bundle
+        run: npm run deploy:bundle
+
+      - name: Accessibility smoke
+        run: npm run a11y
+
+      - name: Visual audit
+        run: npm run visual:audit
+
+  linux-arm64:
+    name: Linux ARM64 direct runtime build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 50
+    env:
+      TORCA_FIXTURE_CONTAINER: torca-artifact-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Pin npm
+        run: npm install --global --ignore-scripts --no-fund "npm@${NPM_VERSION}"
+
+      - name: Verify pinned toolchain
+        run: |
+          test "$(node --version)" = "v${NODE_VERSION}"
+          test "$(npm --version)" = "${NPM_VERSION}"
+
+      - name: Clean install with optional native packages
+        run: npm ci
+
+      - name: Verify Linux ARM64 native dependencies
+        run: |
+          npm run deps:native-check
+          npm run runtime:smoke
+          npm run build
+          npm run verify:artifacts
+
+      - name: Verify direct production runtime
+        run: |
+          bash -n deploy/systemd/install-app-unit.sh
+          bash -n deploy/systemd/prepare-release.sh
+          bash -n deploy/systemd/promote-release.sh
+          test ! -e Dockerfile
+          test ! -e .dockerignore
+          npm prune --omit=dev
+          npm run runtime:smoke
+          test -f back-end/dist/server.js
+          test -f front-end/dist/deployment.json
+
+      - name: Build and accept exact immutable runtime artifact
+        env:
+          TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_ci?authSource=admin&replicaSet=fixture&directConnection=true
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bash scripts/prepare-ci-sandbox.sh
+          bash scripts/start-ci-mongodb.sh
+          printf '/.ai-work/\n' >> .git/info/exclude
+          mkdir -p .ai-work/runs/ci-runtime
+          npm run package:runtime -- .ai-work/runs/ci-runtime
+
+      - name: Accept retained Node 24 payload on Node 26
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_retained_ci?authSource=admin&replicaSet=fixture&directConnection=true
+        run: |
+          mkdir -p .ai-work/runs/ci-retained-node24
+          bash scripts/test-retained-node24.sh .ai-work/runs/ci-retained-node24
+
+      - name: Remove the synthetic database fixture
+        if: always()
+        run: |
+          if docker container inspect "$TORCA_FIXTURE_CONTAINER" >/dev/null 2>&1; then
+            docker container rm --force "$TORCA_FIXTURE_CONTAINER"
+          fi

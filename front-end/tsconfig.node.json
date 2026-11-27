@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"composite": true,
+		"skipLibCheck": true,
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"rewriteRelativeImportExtensions": true,
+		"allowSyntheticDefaultImports": true
+	},
+	"include": [
+		"vite.config.mts",
+		"uno.config.ts"
+	]
+}

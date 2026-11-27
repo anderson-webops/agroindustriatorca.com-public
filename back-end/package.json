@@ -1,0 +1,63 @@
+{
+	"name": "back-end",
+	"version": "1.4.1",
+	"private": true,
+	"description": "Express and MongoDB API for the Agroindustria Torca catalog and ordering platform",
+	"type": "module",
+	"main": "dist/server.js",
+	"scripts": {
+		"server": "tsx watch -r dotenv/config src/server.ts",
+		"server:once": "tsx -r dotenv/config src/server.ts",
+		"test": "npm run typecheck && npm run test:unit",
+		"test:unit": "vitest --run --dir src",
+		"start": "node dist/server.js",
+		"build": "tsc -p tsconfig.json && node ../scripts/write-backend-release.mjs",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"watch": "tsc -w",
+		"dev": "tsx watch -r dotenv/config src/server.ts",
+		"up": "taze major -I",
+		"lint": "node ../node_modules/eslint/bin/eslint.js \"src/**/*.{js,ts}\"",
+		"lint-fix": "node ../node_modules/eslint/bin/eslint.js \"src/**/*.{js,ts}\" --fix",
+		"create-admin": "node dist/create-admin-user.js create",
+		"create-admin-ts": "tsx -r dotenv/config src/create-admin-user.ts create",
+		"admin:manage": "node dist/create-admin-user.js",
+		"admin:manage-ts": "tsx -r dotenv/config src/create-admin-user.ts"
+	},
+	"keywords": [],
+	"author": "Jacob Anderson",
+	"license": "ISC",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anderson-webops/agroindustriatorca.com.git"
+	},
+	"bugs": {
+		"url": "https://github.com/anderson-webops/agroindustriatorca.com/issues"
+	},
+	"homepage": "https://github.com/anderson-webops/agroindustriatorca.com#readme",
+	"dependencies": {
+		"argon2": "^0.45.2",
+		"connect-mongo": "^6.0.0",
+		"dotenv": "^18.0.10",
+		"express": "^5.3.0",
+		"express-rate-limit": "^8.7.4",
+		"express-session": "^1.19.0",
+		"helmet": "^8.3.0",
+		"mongodb": "7.9.1",
+		"mongodb-connection-string-url": "^7.0.3",
+		"mongoose": "9.13.1",
+		"nodemailer": "^10.6.1",
+		"readline-sync": "^1.4.10",
+		"stripe": "^23.2.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@eslint/compat": "^2.1.1",
+		"@types/express": "^5.0.6",
+		"@types/express-session": "^1.19.0",
+		"@types/node": "^26.6.6",
+		"@types/readline-sync": "^1.4.8",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.1"
+	}
+}

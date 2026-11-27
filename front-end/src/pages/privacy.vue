@@ -1,0 +1,12 @@
+<template>
+	<PolicyPage
+		namespace="privacy"
+		:section-keys="[
+			'information',
+			'use',
+			'abuseProtection',
+			'analytics',
+			'rights'
+		]"
+	/>
+</template>

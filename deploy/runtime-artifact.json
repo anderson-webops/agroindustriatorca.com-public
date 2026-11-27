@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "entrypoints": [
+    "back-end/dist/server.js"
+  ],
+  "required": [
+    "package.json",
+    "package-lock.json",
+    "front-end/package.json",
+    "back-end/package.json",
+    ".torca-release-prepared.json",
+    "front-end/dist/index.html",
+    "front-end/dist/404/index.html",
+    "front-end/dist/deployment.json",
+    "back-end/dist/server.js",
+    "back-end/dist/release.json",
+    "node_modules/argon2/package.json",
+    "node_modules/argon2/prebuilds/linux-arm64/argon2.armv8.glibc.node",
+    "node_modules/express/package.json",
+    "node_modules/mongoose/package.json"
+  ],
+  "allowedRoots": [
+    "front-end/dist",
+    "back-end/dist",
+    "node_modules"
+  ],
+  "allowedFiles": [
+    "package.json",
+    "package-lock.json",
+    "front-end/package.json",
+    "back-end/package.json",
+    ".torca-release-prepared.json"
+  ],
+  "allowedExecutables": [],
+  "runtime": {
+    "os": "linux",
+    "arch": "arm64",
+    "libc": "glibc",
+    "node": "26.13.1",
+    "npmBuildOnly": "12.2.3"
+  },
+  "modulesOutsideBuildDirectories": [],
+  "generatedClients": [],
+  "nativeBindings": [
+    "node_modules/argon2/prebuilds/linux-arm64/argon2.armv8.glibc.node"
+  ],
+  "staticAssets": [
+    "front-end/dist"
+  ],
+  "dependencyRoots": [
+    "back-end"
+  ],
+  "writableState": [
+    {
+      "name": "application state",
+      "location": "/var/lib/torca",
+      "rollback": "Preserve outside immutable releases during promotion and rollback."
+    },
+    {
+      "name": "runtime state",
+      "location": "/run/torca",
+      "rollback": "Ephemeral systemd RuntimeDirectory; never package it."
+    },
+    {
+      "name": "MongoDB data",
+      "location": "host-managed external database",
+      "rollback": "Back up independently and preserve schema compatibility with the retained release."
+    }
+  ],
+  "privateConfiguration": "The protected host environment and MongoDB data remain outside the artifact. Credentials, provider configuration, uploads, caches, queues, logs, and writable state must never be archived.",
+  "topology": "One loopback-only Node service managed by systemd. Preserve /srv/agroindustriatorca.com, user torca, port 3005, protected environment files, Nginx policy, certificates, and IPv4/IPv6 listeners."
+}

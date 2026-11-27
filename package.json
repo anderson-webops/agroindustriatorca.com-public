@@ -1,0 +1,130 @@
+{
+	"name": "torca-monorepo",
+	"type": "module",
+	"version": "1.4.1",
+	"private": true,
+	"packageManager": "npm@12.2.3",
+	"engines": {
+		"node": ">=26.13.1 <27",
+		"npm": ">=12.2.3 <13"
+	},
+	"description": "Monorepo for the Agroindustria Torca storefront and API",
+	"author": "Jacob Anderson",
+	"license": "ISC",
+	"keywords": [],
+	"workspaces": [
+		"front-end",
+		"back-end"
+	],
+	"scripts": {
+		"build": "npm run -w front-end build && npm run -w back-end build",
+		"commerce:readiness": "node scripts/commerce-readiness.mjs",
+		"commerce:readiness:test": "node scripts/commerce-readiness.mjs --self-test",
+		"dev": "npm run -w front-end dev",
+		"server": "npm run -w back-end server",
+		"server:once": "npm run -w back-end server:once",
+		"serve": "npm run -w front-end serve",
+		"lint-server": "npm run -w back-end lint-fix && npm run -w back-end server",
+		"lint-serve": "npm run -w front-end lint-fix && npm run -w front-end serve",
+		"lint": "npm run -w front-end lint && npm run -w back-end lint",
+		"lint-fix": "npm run -w front-end lint-fix && npm run -w back-end lint-fix",
+		"test": "npm run -w front-end test:run && npm run -w back-end test",
+		"typecheck": "npm run -w front-end typecheck && npm run -w back-end typecheck",
+		"clean": "rm -rf node_modules front-end/node_modules back-end/node_modules dist front-end/dist back-end/dist .vite-ssg-temp front-end/.vite-ssg-temp *.tsbuildinfo front-end/*.tsbuildinfo back-end/*.tsbuildinfo",
+		"deps:check": "node scripts/check-dependency-freshness.mjs",
+		"deps:native-check": "node scripts/check-native-bindings.mjs",
+		"up": "taze major -I && npm run -w front-end up && npm run -w back-end up",
+		"runtime:smoke": "node scripts/runtime-dependency-smoke.mjs",
+		"a11y": "node scripts/a11y-smoke.mjs",
+		"deploy:bundle": "node scripts/create-deploy-bundle.mjs",
+		"deploy:preflight": "node scripts/deploy-preflight.mjs",
+		"smoke:local": "node scripts/local-production-smoke.mjs",
+		"smoke:local:serve": "node scripts/local-production-smoke.mjs --serve-only",
+		"smoke:security": "node scripts/backend-security-smoke.mjs",
+		"smoke:production": "node scripts/production-smoke.mjs",
+		"verify:artifacts": "node scripts/verify-production-artifacts.mjs",
+		"test:runtime-artifact": "python3 -B -m unittest scripts/test_runtime_artifact.py && node --test scripts/public-bundle-members.test.mjs",
+		"package:runtime": "bash scripts/package-runtime.sh",
+		"visual:audit": "node scripts/visual-audit.mjs"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/anderson-webops/agroindustriatorca.com.git"
+	},
+	"bugs": {
+		"url": "https://github.com/anderson-webops/agroindustriatorca.com/issues"
+	},
+	"homepage": "https://github.com/anderson-webops/agroindustriatorca.com#readme",
+	"overrides": {
+		"mongodb": "7.9.1",
+		"defu": "6.1.6",
+		"flat-cache": {
+			"flatted": "^3.4.2"
+		},
+		"eslint-plugin-import": {
+			"minimatch": "^3.1.5"
+		},
+		"@vue/language-core": {
+			"minimatch": "^9.0.9"
+		},
+		"path-to-regexp": "8.4.2",
+		"picomatch": "4.0.7",
+		"qs": "6.16.1",
+		"follow-redirects": "1.16.2",
+		"@eslint/config-array": {
+			"minimatch": "11.0.4"
+		},
+		"@typescript-eslint/typescript-estree": {
+			"minimatch": "11.0.4"
+		},
+		"eslint": {
+			"minimatch": "11.0.4"
+		},
+		"anymatch": {
+			"picomatch": "2.3.2"
+		},
+		"micromatch": {
+			"picomatch": "2.3.2"
+		},
+		"readdirp": {
+			"picomatch": "2.3.2"
+		},
+		"vite": "^8.3.8",
+		"vue-router": "^5.5.0",
+		"@cypress/request": {
+			"uuid": "14.0.0",
+			"qs": "6.16.1"
+		},
+		"oxfmt": {
+			"tinypool": "2.1.2"
+		},
+		"micromark-extension-math": {
+			"katex": "0.18.2"
+		},
+		"vite-plugin-vue-layouts-next": {
+			"brace-expansion": "2.1.7"
+		}
+	},
+	"devDependencies": {
+		"@antfu/eslint-config": "^10.0.0",
+		"@unocss/eslint-plugin": "^66.13.0",
+		"axe-core": "^4.14.1",
+		"eslint": "^10.15.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-prettier": "^5.5.7",
+		"eslint-plugin-vue": "^10.12.1",
+		"globals": "^17.14.0",
+		"prettier": "^3.10.1",
+		"puppeteer": "25.18.1",
+		"taze": "^21.3.0",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.2"
+	},
+	"allowScripts": {
+		"esbuild@0.28.2": true,
+		"fsevents@2.3.3": true,
+		"vue-demi@0.14.10": true,
+		"argon2@0.45.2": true,
+		"puppeteer@25.18.1": true
+	}
+}

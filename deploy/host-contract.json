@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "site": "agroindustriatorca.com",
+  "adapter": {
+    "id": "torca-native",
+    "minimum_version": 2
+  },
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "12.2.3",
+    "architecture": "arm64"
+  },
+  "artifact_format": "signed-native-tar-v1",
+  "requires": [
+    "artifact:mac-signed",
+    "rollback:retained-artifact",
+    "acceptance:origin-dual-stack"
+  ],
+  "database": {
+    "change": "review-required"
+  },
+  "rollback": {
+    "strategy": "retained-artifact",
+    "database_compatible": false
+  }
+}

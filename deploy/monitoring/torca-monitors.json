@@ -1,0 +1,64 @@
+{
+	"schemaVersion": 1,
+	"baseUrl": "https://agroindustriatorca.com",
+	"recommendedIntervalSeconds": 300,
+	"monitors": [
+		{
+			"id": "storefront-products",
+			"method": "GET",
+			"path": "/products/",
+			"expectedStatus": 200,
+			"purpose": "Public catalog availability"
+		},
+		{
+			"id": "api-liveness",
+			"method": "GET",
+			"path": "/api/healthz",
+			"expectedStatus": 200,
+			"expectedBody": { "ok": true },
+			"purpose": "Node process liveness"
+		},
+		{
+			"id": "api-readiness",
+			"method": "GET",
+			"path": "/api/readyz",
+			"expectedStatus": 200,
+			"expectedBody": { "ok": true },
+			"purpose": "Database-backed API readiness"
+		},
+		{
+			"id": "deployment-identity",
+			"method": "GET",
+			"path": "/deployment.json",
+			"expectedStatus": 200,
+			"purpose": "Static release identity availability"
+		},
+		{
+			"id": "catalog-boundary",
+			"method": "GET",
+			"path": "/api/store/config",
+			"expectedStatus": 200,
+			"expectedJson": {
+				"onlineOrderingEnabled": false,
+				"checkoutEnabled": false,
+				"paymentProvider": "none"
+			},
+			"purpose": "Detect accidental commerce activation"
+		},
+		{
+			"id": "product-api",
+			"method": "GET",
+			"path": "/api/products",
+			"expectedStatus": 200,
+			"expectedJsonType": "non-empty-array",
+			"purpose": "Public catalog data availability"
+		},
+		{
+			"id": "not-found-contract",
+			"method": "GET",
+			"path": "/does-not-exist",
+			"expectedStatus": 404,
+			"purpose": "Static edge fallback integrity"
+		}
+	]
+}

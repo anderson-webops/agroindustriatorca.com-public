@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   release:
-    if: github.repository == 'anderson-webops/agroindustriatorca.com'
+    if: github.repository == 'anderson-webops/agroindustriatorca.com-public'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     env:
@@ -85,7 +85,7 @@ jobs:
           BUNDLE_PATH: ${{ steps.provenance.outputs.bundle-path }}
         run: |
           set -euo pipefail
-          repository=anderson-webops/agroindustriatorca.com
+          repository=anderson-webops/agroindustriatorca.com-public
           output=.ai-work/runs/release-runtime
           archive=$(find "$output" -maxdepth 1 -name 'torca-*-linux-arm64.tar.gz' -type f -print -quit)
           test -n "$archive"

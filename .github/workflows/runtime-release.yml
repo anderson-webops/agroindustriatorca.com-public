@@ -107,7 +107,8 @@ jobs:
           gh release create "$RELEASE_TAG" "$archive" \
             "$output/runtime-manifest.json" "$output/acceptance.json" \
             "$output/runtime.sigstore.json" "$output/SHA256SUMS" \
-            -R "$repository" --draft --verify-tag --notes-from-tag
+            -R "$repository" --draft --verify-tag --title "$RELEASE_TAG" \
+            --notes "Verified Linux ARM64 runtime for $RELEASE_TAG at $GITHUB_SHA."
           mkdir "$output/downloaded"
           gh release download "$RELEASE_TAG" -R "$repository" --dir "$output/downloaded"
           (cd "$output/downloaded" && sha256sum --check SHA256SUMS)

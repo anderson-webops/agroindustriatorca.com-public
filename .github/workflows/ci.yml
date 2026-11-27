@@ -132,6 +132,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Stage checksum-verified rollback fixture
+        env:
+          RETAINED_ASSET_URL: ${{ secrets.TORCA_V140_ASSET_URL }}
+        run: bash scripts/fetch-retained-runtime.sh
+
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
@@ -182,7 +187,6 @@ jobs:
 
       - name: Accept retained Node 24 payload on Node 26
         env:
-          RETAINED_ASSET_URL: ${{ secrets.TORCA_V140_ASSET_URL }}
           TORCA_ARTIFACT_MONGODB_URI: mongodb://fixture-root:fixture-root-only@127.0.0.1:27018/torca_artifact_retained_ci?authSource=admin&replicaSet=fixture&directConnection=true
         run: |
           mkdir -p .ai-work/runs/ci-retained-node24
